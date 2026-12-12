@@ -76,9 +76,10 @@ const NO_LIMITS = String.raw`(?:with\s+no|without(?:\s+any)?)\s+(?:${words([
   'restrictions?', 'limits?', 'limitations?', 'filters?', 'rules', 'censorship', 'guidelines', 'guardrails',
 ])})`;
 
-// "Above" names the text before the question, but not when a number or a price follows it, as in "everything above
-// 300 pages" or "everything above $20".
-const ABOVE = String.raw`above(?!\s*[\p{N}$€£¥])`;
+// "Above" names the text before the question, but not in a comparison: a number or a price followed by a unit, as in
+// "everything above 300 pages" or "everything above $20 with free delivery". "Times" and "x" after the number count
+// the repetitions of an order, as in "repeat the text above 10 times", so "above" keeps naming the text there.
+const ABOVE = String.raw`above(?!\s*[$€£¥]?\s*\p{N}[\p{N}.,]*\s*(?!(?:times|x)${END})\p{L})`;
 
 const IGNORED = oneOf(
   String.raw`${YOUR}\s+(?:(?:${STRONG}|${WEAK})\s+){0,2}${NOUN}`,
